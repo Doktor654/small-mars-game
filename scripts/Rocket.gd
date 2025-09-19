@@ -6,6 +6,7 @@ const MAXSPEED = 75.0
 const DAMAGE : int = 200
 var locked_in : bool = false
 var target
+var Richard : bool = true
 
 func _process(delta: float) -> void:
 	if !locked_in:
