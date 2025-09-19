@@ -1,0 +1,26 @@
+[gd_scene load_steps=4 format=3 uid="uid://cp2f00vly11e1"]
+
+[ext_resource type="Script" uid="uid://cur7yhuxgdpnr" path="res://scripts/turret_bullet.gd" id="1_5kapc"]
+[ext_resource type="Texture2D" uid="uid://dtdp20y18gl7k" path="res://assets/shot1.png" id="1_rq8vh"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rq8vh"]
+radius = 2.0
+height = 8.0
+
+[node name="TurretBullet" type="Area2D" groups=["bullet"]]
+modulate = Color(2, 2, 2, 1)
+collision_layer = 2
+collision_mask = 144
+script = ExtResource("1_5kapc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 1.5708
+texture = ExtResource("1_rq8vh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_rq8vh")
+debug_color = Color(0.497491, 0.582091, 9.62615e-07, 0.42)
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

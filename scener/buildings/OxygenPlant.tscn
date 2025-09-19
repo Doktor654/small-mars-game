@@ -1,0 +1,260 @@
+[gd_scene load_steps=17 format=3 uid="uid://c0jb61lqvf0je"]
+
+[ext_resource type="Script" uid="uid://dnyn7qabig3vo" path="res://scripts/Buildings/oxygen_plant.gd" id="1_ij3v2"]
+[ext_resource type="Texture2D" uid="uid://cayr7ieqi0prt" path="res://assets/oxygenBuilding2.png" id="2_ij3v2"]
+[ext_resource type="Texture2D" uid="uid://frbulh4f3y87" path="res://assets/o2.png" id="3_ij3v2"]
+[ext_resource type="FontFile" uid="uid://thcmds5np1se" path="res://font/BoldPixels1.4.ttf" id="4_noimd"]
+
+[sub_resource type="Curve" id="Curve_l5tl7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.191176, 1), 0.0, 0.0, 0, 0, Vector2(0.882353, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_74olc"]
+curve = SubResource("Curve_l5tl7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ei2ij"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 29.62
+initial_velocity_max = 45.0
+angular_velocity_min = -155.08
+angular_velocity_max = 139.65
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_74olc")
+color = Color(0.822826, 0.529714, 0.227923, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5tl7"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ei2ij"]
+size = Vector2(32, 32)
+
+[sub_resource type="LabelSettings" id="LabelSettings_a3v06"]
+font = ExtResource("4_noimd")
+font_color = Color(0.133333, 0.12549, 0.203922, 1)
+
+[sub_resource type="Animation" id="Animation_022n6"]
+resource_name = "PopUp"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PopUp:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PopUp:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(14, -12), Vector2(14, -30)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PopUp:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.354302]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PopUp:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3, 4, 0]
+}
+
+[sub_resource type="Animation" id="Animation_586b8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PopUp:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PopUp:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14, -12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PopUp:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PopUp:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:frame")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6k4p"]
+_data = {
+&"PopUp": SubResource("Animation_022n6"),
+&"RESET": SubResource("Animation_586b8")
+}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ij3v2"]
+bg_color = Color(0.65767, 0, 0.0568491, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x3r85"]
+bg_color = Color(8.18223e-07, 0.710778, 0.469667, 1)
+
+[sub_resource type="Theme" id="Theme_swmoc"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_ij3v2")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_x3r85")
+
+[node name="OxygenPlant" type="StaticBody2D" node_paths=PackedStringArray("place_particles", "detection", "anim_player", "sprite", "HealthBar") groups=["Building"]]
+collision_mask = 33
+script = ExtResource("1_ij3v2")
+Worker_price = 3
+Energy_price = 25
+HP = 100
+MAX_HP = 100
+place_particles = NodePath("PlaceParticle")
+detection = NodePath("Detection")
+anim_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+HealthBar = NodePath("HealthBar")
+
+[node name="PlaceParticle" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 32
+lifetime = 1.25
+one_shot = true
+speed_scale = 0.6
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ei2ij")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_ij3v2")
+hframes = 5
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
+shape = SubResource("RectangleShape2D_l5tl7")
+
+[node name="Detection" type="Area2D" parent="."]
+visible = false
+collision_mask = 65
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+shape = SubResource("RectangleShape2D_ei2ij")
+
+[node name="PopUp" type="Sprite2D" parent="."]
+visible = false
+z_index = 100
+position = Vector2(14, -12)
+texture = ExtResource("3_ij3v2")
+
+[node name="Numb" type="Label" parent="PopUp"]
+visible = false
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 12.0
+offset_bottom = 15.0
+scale = Vector2(0.57, 0.57)
+text = "1"
+label_settings = SubResource("LabelSettings_a3v06")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y6k4p")
+}
+
+[node name="ProduceTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+z_index = 100
+offset_left = -14.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = -17.0
+theme = SubResource("Theme_swmoc")
+value = 78.56
+show_percentage = false
+
+[connection signal="area_entered" from="Detection" to="." method="_on_detection_area_entered"]
+[connection signal="area_exited" from="Detection" to="." method="_on_detection_area_exited"]
+[connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]
+[connection signal="timeout" from="ProduceTimer" to="." method="_on_produce_timer_timeout"]

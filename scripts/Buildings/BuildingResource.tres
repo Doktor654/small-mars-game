@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BuildingResource" load_steps=2 format=3 uid="uid://1rq4tymml0hk"]
+
+[ext_resource type="Script" uid="uid://dghn3bwfxjghh" path="res://scripts/Buildings/BuildingResource.gd" id="1_l65rh"]
+
+[resource]
+script = ExtResource("1_l65rh")
+Price = 0
+placed = false

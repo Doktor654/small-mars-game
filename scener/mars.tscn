@@ -1,0 +1,245 @@
+[gd_scene load_steps=22 format=3 uid="uid://bbpio0u7mijs2"]
+
+[ext_resource type="Script" uid="uid://c7ueku0gdtlbr" path="res://scripts/World.gd" id="1_fqdph"]
+[ext_resource type="Texture2D" uid="uid://dor4kjysg4lok" path="res://assets/PlanetBackground.png" id="2_1wdgm"]
+[ext_resource type="Script" uid="uid://cgvo1rrdap726" path="res://scener/camera_2d.gd" id="3_sguve"]
+[ext_resource type="Texture2D" uid="uid://bn6vfwpg1ev4f" path="res://assets/gubbeIcon.png" id="4_4785r"]
+[ext_resource type="Script" uid="uid://dyn0d0id5t6n0" path="res://scripts/ui.gd" id="4_dis4o"]
+[ext_resource type="FontFile" uid="uid://thcmds5np1se" path="res://font/BoldPixels1.4.ttf" id="4_egjwo"]
+[ext_resource type="Texture2D" uid="uid://frbulh4f3y87" path="res://assets/o2.png" id="7_8np70"]
+[ext_resource type="Texture2D" uid="uid://h58f81smgpum" path="res://assets/EnergyLogo.png" id="7_rkueu"]
+[ext_resource type="Texture2D" uid="uid://c7np0jaubesb7" path="res://assets/SolPanel.png" id="8_xwyay"]
+[ext_resource type="Texture2D" uid="uid://bb8uwlric701c" path="res://assets/House.png" id="9_rkueu"]
+[ext_resource type="Texture2D" uid="uid://cicwon1mi7ai0" path="res://assets/oxygenPlantIcon.png" id="10_1wdgm"]
+[ext_resource type="Texture2D" uid="uid://b8nmavs8dvutd" path="res://assets/Background.png" id="12_mreqg"]
+[ext_resource type="Texture2D" uid="uid://b6y4o7daunbxu" path="res://assets/turret1_icon.png" id="13_7icj5"]
+[ext_resource type="Texture2D" uid="uid://dnkagnxwv6rv" path="res://assets/turret2_icon.png" id="14_0xh18"]
+[ext_resource type="Texture2D" uid="uid://d28dqlehjgucc" path="res://assets/HomingTurret.png" id="15_0xh18"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k3irj"]
+size = Vector2(1920, 1918)
+
+[sub_resource type="TileSet" id="TileSet_fqdph"]
+tile_size = Vector2i(32, 32)
+
+[sub_resource type="Theme" id="Theme_dis4o"]
+Label/colors/font_color = Color(0.268067, 0.255263, 0.385912, 1)
+Label/colors/font_outline_color = Color(0.871963, 0.805226, 1, 1)
+Label/constants/outline_size = 0
+Label/font_sizes/font_size = 30
+Label/fonts/font = ExtResource("4_egjwo")
+
+[sub_resource type="Environment" id="Environment_sguve"]
+background_mode = 3
+tonemap_mode = 1
+tonemap_white = 16.0
+glow_enabled = true
+glow_intensity = 0.88
+glow_bloom = 0.03
+glow_blend_mode = 1
+fog_enabled = true
+fog_light_energy = 2.18
+volumetric_fog_enabled = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7icj5"]
+size = Vector2(21815, 1446)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xh18"]
+size = Vector2(1396, 19752.8)
+
+[node name="Mars" type="Node2D"]
+script = ExtResource("1_fqdph")
+metadata/_edit_horizontal_guides_ = [539.0, 1801.0]
+metadata/_edit_vertical_guides_ = [3202.0]
+
+[node name="BackgroundSpace" type="Sprite2D" parent="."]
+position = Vector2(-7490, -5887)
+scale = Vector2(7.75677, 12.412)
+texture = ExtResource("12_mreqg")
+centered = false
+
+[node name="Planet" type="Sprite2D" parent="."]
+texture = ExtResource("2_1wdgm")
+
+[node name="BuildArea" type="Area2D" parent="." groups=["BuildZone"]]
+collision_layer = 64
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BuildArea"]
+position = Vector2(0, -121)
+shape = SubResource("RectangleShape2D_k3irj")
+debug_color = Color(0.874994, 0.341746, 0.115108, 0.42)
+
+[node name="BuildinGrid" type="TileMap" parent="."]
+tile_set = SubResource("TileSet_fqdph")
+format = 2
+
+[node name="Buildings" type="Node2D" parent="."]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(2.15, 2.15)
+limit_left = -3200
+limit_top = -1800
+limit_right = 3200
+limit_bottom = 1800
+position_smoothing_enabled = true
+script = ExtResource("3_sguve")
+
+[node name="UI" type="CanvasLayer" parent="."]
+script = ExtResource("4_dis4o")
+
+[node name="Icons" type="HBoxContainer" parent="UI"]
+offset_left = 36.0
+offset_top = 12.0
+offset_right = 236.0
+offset_bottom = 76.0
+mouse_filter = 2
+theme = SubResource("Theme_dis4o")
+
+[node name="Workers" type="PanelContainer" parent="UI/Icons"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Icons/Workers"]
+layout_mode = 2
+texture = ExtResource("4_4785r")
+
+[node name="Amount" type="Label" parent="UI/Icons/Workers"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "0"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Energy" type="PanelContainer" parent="UI/Icons"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Icons/Energy"]
+layout_mode = 2
+texture = ExtResource("7_rkueu")
+
+[node name="Amount" type="Label" parent="UI/Icons/Energy"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "0"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="O2" type="PanelContainer" parent="UI/Icons"]
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(64, 32)
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/Icons/O2"]
+layout_mode = 2
+texture = ExtResource("7_8np70")
+
+[node name="Amount" type="Label" parent="UI/Icons/O2"]
+layout_mode = 2
+size_flags_vertical = 8
+text = "0"
+horizontal_alignment = 2
+autowrap_mode = 2
+
+[node name="Buildings" type="HBoxContainer" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -262.0
+offset_top = -175.0
+offset_right = 262.0
+offset_bottom = -44.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+
+[node name="SolarPanel" type="Button" parent="UI/Buildings"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("8_xwyay")
+icon_alignment = 1
+expand_icon = true
+
+[node name="OxygenPlant" type="Button" parent="UI/Buildings"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("10_1wdgm")
+icon_alignment = 1
+expand_icon = true
+
+[node name="House" type="Button" parent="UI/Buildings"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("9_rkueu")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Turret" type="Button" parent="UI/Buildings"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("13_7icj5")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Turret2" type="Button" parent="UI/Buildings"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("14_0xh18")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Homing" type="Button" parent="UI/Buildings"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("15_0xh18")
+icon_alignment = 1
+expand_icon = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sguve")
+
+[node name="OutsideArea" type="Area2D" parent="." groups=["Outside"]]
+collision_layer = 128
+collision_mask = 2
+
+[node name="Bot" type="CollisionShape2D" parent="OutsideArea"]
+position = Vector2(-45.5, 9779)
+shape = SubResource("RectangleShape2D_7icj5")
+
+[node name="Top" type="CollisionShape2D" parent="OutsideArea"]
+position = Vector2(11, -8287)
+shape = SubResource("RectangleShape2D_7icj5")
+
+[node name="Right" type="CollisionShape2D" parent="OutsideArea"]
+position = Vector2(10165, 815.425)
+shape = SubResource("RectangleShape2D_0xh18")
+
+[node name="Left" type="CollisionShape2D" parent="OutsideArea"]
+position = Vector2(-10268, 815)
+shape = SubResource("RectangleShape2D_0xh18")
+
+[node name="UFOSpawner" type="Timer" parent="."]
+wait_time = 12.0
+autostart = true
+
+[node name="UFOSpawner2" type="Timer" parent="."]
+wait_time = 240.0
+autostart = true
+
+[node name="AsteroidSpawner" type="Timer" parent="."]
+wait_time = 60.0
+autostart = true
+
+[connection signal="timeout" from="UFOSpawner" to="." method="_on_ufo_spawner_timeout"]
+[connection signal="timeout" from="UFOSpawner2" to="." method="_on_ufo_spawner_2_timeout"]
+[connection signal="timeout" from="AsteroidSpawner" to="." method="_on_asteroid_spawner_timeout"]

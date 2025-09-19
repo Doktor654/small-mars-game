@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://cbfl1so4yaa4a"]
+
+[ext_resource type="Shader" uid="uid://bdu8qvr7y0myn" path="res://scripts/Turret1.gdshader" id="1_rf5r4"]
+
+[resource]
+shader = ExtResource("1_rf5r4")
+shader_parameter/color = Color(0.420414, 0.867029, 0.311395, 1)
+shader_parameter/diameter = 1.0
+shader_parameter/thickness = 0.025
+shader_parameter/frequency = 10.0
+shader_parameter/phase = 0.0

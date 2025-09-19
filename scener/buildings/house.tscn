@@ -1,0 +1,299 @@
+[gd_scene load_steps=18 format=3 uid="uid://b6i2exj7r8ons"]
+
+[ext_resource type="Script" uid="uid://dapkymbawxmbd" path="res://scripts/Buildings/house.gd" id="1_l5tl7"]
+[ext_resource type="Texture2D" uid="uid://bb8uwlric701c" path="res://assets/House.png" id="1_s62ul"]
+[ext_resource type="Texture2D" uid="uid://bn6vfwpg1ev4f" path="res://assets/gubbeIcon.png" id="3_ei2ij"]
+[ext_resource type="FontFile" uid="uid://thcmds5np1se" path="res://font/BoldPixels1.4.ttf" id="4_bqwfy"]
+
+[sub_resource type="Curve" id="Curve_l5tl7"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.191176, 1), 0.0, 0.0, 0, 0, Vector2(0.882353, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_74olc"]
+curve = SubResource("Curve_l5tl7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ei2ij"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 29.62
+initial_velocity_max = 45.0
+angular_velocity_min = -155.08
+angular_velocity_max = 139.65
+orbit_velocity_min = 9.49949e-08
+orbit_velocity_max = 9.49949e-08
+gravity = Vector3(0, 0, 0)
+scale_min = 1.5
+scale_max = 3.0
+scale_curve = SubResource("CurveTexture_74olc")
+color = Color(0.822826, 0.529714, 0.227923, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l5tl7"]
+size = Vector2(30, 30)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ei2ij"]
+size = Vector2(32, 32)
+
+[sub_resource type="LabelSettings" id="LabelSettings_a3v06"]
+font = ExtResource("4_bqwfy")
+font_color = Color(0.133333, 0.12549, 0.203922, 1)
+
+[sub_resource type="Animation" id="Animation_022n6"]
+resource_name = "PopUp"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PopUp:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PopUp:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(14, -12), Vector2(14, -30)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PopUp:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, -0.354302]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PopUp:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.7, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_586b8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PopUp:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("PopUp:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(14, -12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("PopUp:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("PopUp:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y6k4p"]
+_data = {
+&"PopUp": SubResource("Animation_022n6"),
+&"RESET": SubResource("Animation_586b8")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bqwfy"]
+size = Vector2(9, 2)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ei2ij"]
+bg_color = Color(0.65767, 0, 0.0568491, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqwfy"]
+bg_color = Color(8.18223e-07, 0.710778, 0.469667, 1)
+
+[sub_resource type="Theme" id="Theme_a3v06"]
+ProgressBar/styles/background = SubResource("StyleBoxFlat_ei2ij")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_bqwfy")
+
+[node name="House" type="StaticBody2D" node_paths=PackedStringArray("place_particles", "detection", "anim_player", "sprite", "HealthBar") groups=["Building"]]
+collision_mask = 33
+script = ExtResource("1_l5tl7")
+Oxygen_price = 10
+Energy_price = 10
+HP = 100
+MAX_HP = 100
+place_particles = NodePath("PlaceParticle")
+detection = NodePath("Detection")
+anim_player = NodePath("AnimationPlayer")
+sprite = NodePath("Sprite2D")
+HealthBar = NodePath("HealthBar")
+
+[node name="PlaceParticle" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 32
+lifetime = 1.25
+one_shot = true
+speed_scale = 0.6
+explosiveness = 1.0
+fixed_fps = 60
+process_material = SubResource("ParticleProcessMaterial_ei2ij")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_s62ul")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_l5tl7")
+
+[node name="Detection" type="Area2D" parent="."]
+collision_mask = 65
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+shape = SubResource("RectangleShape2D_ei2ij")
+
+[node name="PopUp" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(14, -12)
+texture = ExtResource("3_ei2ij")
+
+[node name="Numb" type="Label" parent="PopUp"]
+offset_left = 3.0
+offset_top = 1.0
+offset_right = 12.0
+offset_bottom = 15.0
+scale = Vector2(0.57, 0.57)
+text = "5"
+label_settings = SubResource("LabelSettings_a3v06")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_y6k4p")
+}
+
+[node name="ConnectPoints" type="Node2D" parent="."]
+
+[node name="Top" type="Area2D" parent="ConnectPoints"]
+position = Vector2(0, -15)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ConnectPoints/Top"]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_bqwfy")
+
+[node name="Line2D" type="Line2D" parent="ConnectPoints/Top"]
+visible = false
+points = PackedVector2Array(0, -2, 0, 0)
+default_color = Color(0.603645, 0.718479, 0.717161, 1)
+
+[node name="Bot" type="Area2D" parent="ConnectPoints"]
+position = Vector2(0, 14)
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ConnectPoints/Bot"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_bqwfy")
+
+[node name="Line2D" type="Line2D" parent="ConnectPoints/Bot"]
+visible = false
+position = Vector2(0, 3)
+points = PackedVector2Array(0, -2, 0, 0)
+default_color = Color(0.603645, 0.718479, 0.717161, 1)
+
+[node name="Left" type="Area2D" parent="ConnectPoints"]
+position = Vector2(-15, 0)
+rotation = 1.5708
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ConnectPoints/Left"]
+position = Vector2(4.37114e-08, 1)
+shape = SubResource("RectangleShape2D_bqwfy")
+
+[node name="Line2D" type="Line2D" parent="ConnectPoints/Left"]
+visible = false
+position = Vector2(8.74228e-08, 2)
+points = PackedVector2Array(0, -2, 0, 0)
+default_color = Color(0.603645, 0.718479, 0.717161, 1)
+
+[node name="Right" type="Area2D" parent="ConnectPoints"]
+position = Vector2(14, 0)
+rotation = 1.5708
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ConnectPoints/Right"]
+position = Vector2(-2.18557e-08, -2)
+shape = SubResource("RectangleShape2D_bqwfy")
+
+[node name="Line2D" type="Line2D" parent="ConnectPoints/Right"]
+visible = false
+position = Vector2(-4.37114e-08, -1)
+points = PackedVector2Array(0, -2, 0, 0)
+default_color = Color(0.603645, 0.718479, 0.717161, 1)
+
+[node name="HealthBar" type="ProgressBar" parent="."]
+z_index = 100
+offset_left = -14.0
+offset_top = -22.0
+offset_right = 14.0
+offset_bottom = -17.0
+theme = SubResource("Theme_a3v06")
+value = 78.56
+show_percentage = false
+
+[connection signal="area_entered" from="Detection" to="." method="_on_detection_area_entered"]
+[connection signal="area_exited" from="Detection" to="." method="_on_detection_area_exited"]
+[connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]
+[connection signal="body_exited" from="Detection" to="." method="_on_detection_body_exited"]
+[connection signal="area_entered" from="ConnectPoints/Top" to="." method="_on_top_area_entered"]
+[connection signal="area_exited" from="ConnectPoints/Top" to="." method="_on_top_area_exited"]
+[connection signal="area_entered" from="ConnectPoints/Bot" to="." method="_on_bot_area_entered"]
+[connection signal="area_exited" from="ConnectPoints/Bot" to="." method="_on_bot_area_exited"]
+[connection signal="area_entered" from="ConnectPoints/Left" to="." method="_on_left_area_entered"]
+[connection signal="area_exited" from="ConnectPoints/Left" to="." method="_on_left_area_exited"]
+[connection signal="area_entered" from="ConnectPoints/Right" to="." method="_on_right_area_entered"]
+[connection signal="area_exited" from="ConnectPoints/Right" to="." method="_on_right_area_exited"]
